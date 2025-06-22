@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IAEMP - TCE Chapter</title>
+  <style>
+    .logo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 40px; /* Adjust to match text height */
+  width: auto;
+  object-fit: contain;
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      background-color: #f8fff5;
+    }
+
+    header {
+      background-color: #014d1f;
+      color: #fff;
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 100px 20px 60px;
+      min-height: 100vh;
+    }
+
+    /* Hero Section */
+    .hero-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 90%;
+      color: white;
+    }
+
+    .hero-overlay h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-overlay p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Responsive text */
+    @media (max-width: 768px) {
+      .hero-overlay h2 {
+        font-size: 2rem;
+      }
+      .hero-overlay p {
+        font-size: 1rem;
+      }
+    }
+
+    #team {
+      background: #ffffff;
+    }
+
+    #team h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #014d1f;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .team-member {
+      background: #e6ffe6;
+      padding: 1rem;
+      text-align: center;
+      border-radius: 8px;
+    }
+
+    .team-member img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    #events {
+      background: #f0fff0;
+    }
+
+    #events h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #014d1f;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .event-card {
+      background: #ffffff;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .event-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .event-card a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: #006600;
+      text-decoration: none;
+    }
+
+    .event-card a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background: #014d1f;
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .social-links a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      color: #a2f5a2;
+    }
+
+    .spacer {
+      height: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-title">
+      <img src="Images/IAEMP_LOGO.jpeg" alt="IAEMP Logo" class="logo-img">
+      <h1>IAEMP – TCE Chapter</h1>
+    </div>
+    
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#team">Team</a>
+      <a href="#events">Events</a>
+    </nav>
+  </header>
+
+  <div class="spacer"></div>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="hero-container">
+      <img src="Images/Hero1.jpg" alt="IAEMP Hero" class="hero-img" />
+      <div class="hero-overlay">
+        <h2>IAEMP TCE Chapter</h2>
+        <p>Empowering Tomorrow’s Engineers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section id="team">
+    <h2>Meet the Team</h2>
+    <div class="team-grid">
+      <!-- Repeat team members -->
+      <div class="team-member"><img src="Images/Content Creator - Karthikeyan.jpeg" alt="Karthikeyan"><p><strong>Karthikeyan</strong><br>Content Creator</p></div>
+      <div class="team-member"><img src="Images/Design creator - Gopikrishna.jpeg" alt="Gopikrishna"><p><strong>Gopikrishna</strong><br>Design Creator</p></div>
+      <div class="team-member"><img src="Images/Event Coordinator - Dharshini .jpeg" alt="Dharshini"><p><strong>Dharshini</strong><br>Event Coordinator</p></div>
+      <div class="team-member"><img src="Images/Event Coordinator - Harish.jpeg" alt="Harish"><p><strong>Harish</strong><br>Event Coordinator</p></div>
+      <div class="team-member"><img src="Images/General Secretary - Mohamed Saad Ansari.jpeg" alt="Mohamed Saad Ansari"><p><strong>Mohamed Saad Ansari</strong><br>General Secretary</p></div>
+      <div class="team-member"><img src="Images/General Secretary - Sakthi Yokesh.jpeg" alt="Sakthi Yokesh"><p><strong>Sakthi Yokesh</strong><br>General Secretary</p></div>
+      <div class="team-member"><img src="Images/Joint Secretary - Kaleeshwari.jpeg" alt="Kaleeshwari"><p><strong>Kaleeshwari</strong><br>Joint Secretary</p></div>
+      <div class="team-member"><img src="Images/Joint Secretary - Vetrivel.jpeg" alt="Vetrivel"><p><strong>Vetrivel</strong><br>Joint Secretary</p></div>
+      <div class="team-member"><img src="Images/Magazine Creator - Gayathri.jpeg" alt="Gayathri"><p><strong>Gayathri</strong><br>Magazine Creator</p></div>
+      <div class="team-member"><img src="Images/Reporter - Yogeshwaran.jpeg" alt="Yogeshwaran"><p><strong>Yogeshwaran</strong><br>Reporter</p></div>
+      <div class="team-member"><img src="Images/Social Media Handler - Ramashri.jpeg" alt="Ramashri"><p><strong>Ramashri</strong><br>Social Media Handler</p></div>
+      <div class="team-member"><img src="Images/Treasurer - Hariharasudan.jpeg" alt="Hariharasudan"><p><strong>Hariharasudan</strong><br>Treasurer</p></div>
+      <div class="team-member"><img src="Images/Web Designer - Goutham.jpeg" alt="Goutham"><p><strong>Goutham</strong><br>Web Designer</p></div>
+    </div>
+  </section>
+
+<!-- Event Reports Section -->
+<section id="events">
+  <h2>Official Reports of IAEMP Events (2024–2025)</h2>
+  <div class="event-report">
+    <iframe 
+    src="Reports/event_report_2024_2025.pdf#view=FitH"
+    width="100%" 
+    height="600px"
+    style="border: 2px solid #ccc; border-radius: 8px;">
+  </iframe>
+  
+  <p style="text-align:center; margin-top: 1rem;">
+    <a href="Reports/Event_Report_2024_2025.pdf" target="_blank" 
+       style="color: #014d1f; font-weight: bold; text-decoration: none;">
+      📥 Download Full Report PDF
+    </a>
+  </p>
+  
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>Follow us on:</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/TheOfficialTCEPage/" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/iaemp.tce/" target="_blank">Instagram</a>
+      <a href="https://www.linkedin.com/school/thiagarajar-college-of-engineering/posts/?feedView=all" target="_blank">LinkedIn</a>
+    </div>
+    <p>&copy; 2025 IAEMP - TCE Chapter. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
