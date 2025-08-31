@@ -4,19 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>IAEMP - TCE Chapter</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    .logo-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.logo-img {
-  height: 40px; /* Adjust to match text height */
-  width: auto;
-  object-fit: contain;
-}
-
     * {
       margin: 0;
       padding: 0;
@@ -25,11 +17,13 @@
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
+      font-family: 'Poppins', sans-serif;
       background-color: #f8fff5;
+      color: #333;
+      line-height: 1.6;
     }
 
+    /* Header */
     header {
       background-color: #014d1f;
       color: #fff;
@@ -41,33 +35,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      height: 42px;
+      width: auto;
     }
 
     header h1 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
+      font-weight: 600;
     }
 
     nav a {
       color: #fff;
       margin-left: 1rem;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 500;
+      transition: color 0.3s;
     }
 
     nav a:hover {
-      text-decoration: underline;
+      color: #a2f5a2;
     }
 
-    section {
-      padding: 100px 20px 60px;
-      min-height: 100vh;
+    .spacer {
+      height: 80px;
     }
 
     /* Hero Section */
     .hero-container {
       position: relative;
       width: 100%;
-      height: 100vh;
+      height: 90vh;
       overflow: hidden;
     }
 
@@ -75,161 +82,185 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
     }
 
-    .hero-overlay {
-      position: absolute;
-      top: 35%;
-      left: 50%;
-      transform: translate(-50%, -50%);
+.hero-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%; /* keep gradient only at bottom */
+  background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 30%; /* move text up */
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+
+  /* gradient box behind text */
+  padding: 20px 40px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(0,123,255,0.8), rgba(0,200,150,0.6));
+  backdrop-filter: blur(4px); /* glassy effect */
+}
+
+.hero-overlay h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+}
+
+
+    /* Section Titles */
+    section h2 {
       text-align: center;
-      background: rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(4px);
-      padding: 2rem;
-      border-radius: 12px;
-      max-width: 800px;
-      width: 90%;
-      color: white;
-    }
-
-    .hero-overlay h2 {
-      font-size: 2.8rem;
-      font-weight: 800;
-      margin-bottom: 1rem;
-      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
-    }
-
-    .hero-overlay p {
-      font-size: 1.2rem;
-      line-height: 1.6;
-      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Responsive text */
-    @media (max-width: 768px) {
-      .hero-overlay h2 {
-        font-size: 2rem;
-      }
-      .hero-overlay p {
-        font-size: 1rem;
-      }
-    }
-
-    #team {
-      background: #ffffff;
-    }
-
-    #team h2 {
-      text-align: center;
-      margin-bottom: 2rem;
       font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
       color: #014d1f;
+    }
+
+    /* Team Section */
+    #team {
+      padding: 60px 20px;
+      background: #ffffff;
     }
 
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 20px;
-      padding: 0 20px;
+      max-width: 1100px;
+      margin: auto;
     }
 
     .team-member {
       background: #e6ffe6;
       padding: 1rem;
+      border-radius: 12px;
       text-align: center;
-      border-radius: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .team-member img {
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
       object-fit: cover;
+      margin-bottom: 10px;
     }
 
-    #events {
-      background: #f0fff0;
-    }
-
-    #events h2 {
-      text-align: center;
-      margin-bottom: 2rem;
-      font-size: 2rem;
+    .team-member strong {
+      font-size: 1rem;
       color: #014d1f;
     }
 
-    .events-grid {
+    .team-member:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    /* Reports Section */
+    #reports {
+      padding: 60px 20px;
+      background: #f0fff0;
+    }
+
+    .report-list {
+      max-width: 900px;
+      margin: auto;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
-      padding: 0 20px;
     }
 
-    .event-card {
-      background: #ffffff;
-      padding: 1rem;
-      border-radius: 8px;
-      text-align: center;
+    .report-card {
+      background: #fff;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
     }
 
-    .event-card img {
-      width: 100%;
-      border-radius: 8px;
+    .report-card:hover {
+      transform: translateY(-5px);
     }
 
-    .event-card a {
+    .report-card h3 {
+      font-size: 1.1rem;
+      color: #014d1f;
+      margin-bottom: 8px;
+    }
+
+    .report-card span {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .report-card a {
       display: inline-block;
-      margin-top: 0.5rem;
-      color: #006600;
+      margin-top: 10px;
       text-decoration: none;
+      color: #006600;
+      font-weight: 500;
+      transition: color 0.3s;
     }
 
-    .event-card a:hover {
-      text-decoration: underline;
+    .report-card a:hover {
+      color: #009900;
     }
 
+    /* Footer */
     footer {
       background: #014d1f;
       color: #fff;
-      padding: 1rem;
+      padding: 1.5rem 1rem;
       text-align: center;
+      margin-top: 40px;
     }
 
     .social-links a {
       color: #fff;
-      margin: 0 10px;
-      font-size: 1.2rem;
+      margin: 0 12px;
+      font-size: 1rem;
       text-decoration: none;
+      transition: color 0.3s;
     }
 
     .social-links a:hover {
       color: #a2f5a2;
     }
-
-    .spacer {
-      height: 80px;
-    }
   </style>
 </head>
 <body>
 
+  <!-- Header -->
   <header>
     <div class="logo-title">
       <img src="Images/IAEMP_LOGO.jpeg" alt="IAEMP Logo" class="logo-img">
       <h1>IAEMP – TCE Chapter</h1>
     </div>
-    
     <nav>
       <a href="#home">Home</a>
       <a href="#team">Team</a>
-      <a href="#events">Events</a>
+      <a href="#reports">Reports</a>
     </nav>
   </header>
 
   <div class="spacer"></div>
 
-  <!-- Home Section -->
+  <!-- Hero Section -->
   <section id="home">
     <div class="hero-container">
       <img src="Images/Hero1.jpg" alt="IAEMP Hero" class="hero-img" />
@@ -240,48 +271,80 @@
     </div>
   </section>
 
-  <!-- Team Section -->
-  <section id="team">
-    <h2>Meet the Team</h2>
-    <div class="team-grid">
-      <!-- Repeat team members -->
-      <div class="team-member"><img src="Images/Content Creator - Karthikeyan.jpeg" alt="Karthikeyan"><p><strong>Karthikeyan</strong><br>Content Creator</p></div>
-      <div class="team-member"><img src="Images/Design creator - Gopikrishna.jpeg" alt="Gopikrishna"><p><strong>Gopikrishna</strong><br>Design Creator</p></div>
-      <div class="team-member"><img src="Images/Event Coordinator - Dharshini .jpeg" alt="Dharshini"><p><strong>Dharshini</strong><br>Event Coordinator</p></div>
-      <div class="team-member"><img src="Images/Event Coordinator - Harish.jpeg" alt="Harish"><p><strong>Harish</strong><br>Event Coordinator</p></div>
-      <div class="team-member"><img src="Images/General Secretary - Mohamed Saad Ansari.jpeg" alt="Mohamed Saad Ansari"><p><strong>Mohamed Saad Ansari</strong><br>General Secretary</p></div>
-      <div class="team-member"><img src="Images/General Secretary - Sakthi Yokesh.jpeg" alt="Sakthi Yokesh"><p><strong>Sakthi Yokesh</strong><br>General Secretary</p></div>
-      <div class="team-member"><img src="Images/Joint Secretary - Kaleeshwari.jpeg" alt="Kaleeshwari"><p><strong>Kaleeshwari</strong><br>Joint Secretary</p></div>
-      <div class="team-member"><img src="Images/Joint Secretary - Vetrivel.jpeg" alt="Vetrivel"><p><strong>Vetrivel</strong><br>Joint Secretary</p></div>
-      <div class="team-member"><img src="Images/Magazine Creator - Gayathri.jpeg" alt="Gayathri"><p><strong>Gayathri</strong><br>Magazine Creator</p></div>
-      <div class="team-member"><img src="Images/Reporter - Yogeshwaran.jpeg" alt="Yogeshwaran"><p><strong>Yogeshwaran</strong><br>Reporter</p></div>
-      <div class="team-member"><img src="Images/Social Media Handler - Ramashri.jpeg" alt="Ramashri"><p><strong>Ramashri</strong><br>Social Media Handler</p></div>
-      <div class="team-member"><img src="Images/Treasurer - Hariharasudan.jpeg" alt="Hariharasudan"><p><strong>Hariharasudan</strong><br>Treasurer</p></div>
-      <div class="team-member"><img src="Images/Web Designer - Goutham.jpeg" alt="Goutham"><p><strong>Goutham</strong><br>Web Designer</p></div>
+    <!-- Team Section -->
+    <section id="team">
+      <h2>Meet the Team</h2>
+      <div class="team-grid">
+    
+        <div class="team-member">
+          <img src="Images/faculty_president.png" alt="Dr. L. Ashok Kumar">
+          <p><strong>Dr. L. Ashok Kumar</strong><br>President</p>
+        </div>
+    
+     
+        <div class="team-member">
+          <img src="Images/faculty_ashok_kumar.png" alt="Dr. B. Ashok Kumar">
+          <p><strong>Dr. B. Ashok Kumar</strong><br>Faculty Coordinator</p>
+        </div>
+    
+        <div class="team-member">
+          <img src="Images/faculty_saravanan.png" alt="Dr. V. Saravanan">
+          <p><strong>Dr. V. Saravanan</strong><br>Faculty Coordinator</p>
+        </div>
+    
+        <div class="team-member">
+          <img src="Images/faculty_rajkumar.png" alt="Mr. S. Rajkumar">
+          <p><strong>Mr. S. Rajkumar</strong><br>Faculty Coordinator</p>
+        </div>
+    
+        <div class="team-member"><img src="Images/Content Creator - Karthikeyan.jpeg" alt="Karthikeyan"><p><strong>Karthikeyan</strong><br>Content Creator</p></div>
+        <div class="team-member"><img src="Images/Design creator - Gopikrishna.jpeg" alt="Gopikrishna"><p><strong>Gopikrishna</strong><br>Design Creator</p></div>
+        <div class="team-member"><img src="Images/Event Coordinator - Dharshini .jpeg" alt="Dharshini"><p><strong>Dharshini</strong><br>Event Coordinator</p></div>
+        <div class="team-member"><img src="Images/Event Coordinator - Harish.jpeg" alt="Harish"><p><strong>Harish</strong><br>Event Coordinator</p></div>
+        <div class="team-member"><img src="Images/General Secretary - Mohamed Saad Ansari.jpeg" alt="Mohamed Saad Ansari"><p><strong>Mohamed Saad Ansari</strong><br>General Secretary</p></div>
+        <div class="team-member"><img src="Images/General Secretary - Sakthi Yokesh.jpeg" alt="Sakthi Yokesh"><p><strong>Sakthi Yokesh</strong><br>General Secretary</p></div>
+        <div class="team-member"><img src="Images/Joint Secretary - Kaleeshwari.jpeg" alt="Kaleeshwari"><p><strong>Kaleeshwari</strong><br>Joint Secretary</p></div>
+        <div class="team-member"><img src="Images/Joint Secretary - Vetrivel.jpeg" alt="Vetrivel"><p><strong>Vetrivel</strong><br>Joint Secretary</p></div>
+        <div class="team-member"><img src="Images/Magazine Creator - Gayathri.jpeg" alt="Gayathri"><p><strong>Gayathri</strong><br>Magazine Creator</p></div>
+        <div class="team-member"><img src="Images/Reporter - Yogeshwaran.jpeg" alt="Yogeshwaran"><p><strong>Yogeshwaran</strong><br>Reporter</p></div>
+        <div class="team-member"><img src="Images/Social Media Handler - Ramashri.jpeg" alt="Ramashri"><p><strong>Ramashri</strong><br>Social Media Handler</p></div>
+        <div class="team-member"><img src="Images/Treasurer - Hariharasudan.jpeg" alt="Hariharasudan"><p><strong>Hariharasudan</strong><br>Treasurer</p></div>
+        <div class="team-member"><img src="Images/Web Designer - Goutham.jpeg" alt="Goutham"><p><strong>Goutham</strong><br>Web Designer</p></div>
+      </div>
+    </section>
+    
+
+  <!-- Reports Section -->
+  <section id="reports">
+    <h2>Official Reports of IAEMP Events</h2>
+    <div class="report-list">
+      <div class="report-card">
+        <h3>Two - Day Workshop</h3>
+        <span>(28.10.2024)</span><br>
+        <a href="Reports/Two%20-%20Day%20Workshop.pdf" target="_blank">📄 View Report</a>
+      </div>
+      <div class="report-card">
+        <h3>POWER-PLAY EVENT</h3>
+        <span>(24.01.2025)</span><br>
+        <a href="Reports/POWERPLAYEVENT.pdf" target="_blank">📄 View Report</a>
+      </div>
+      <div class="report-card">
+        <h3>WATTS-UP EVENT</h3>
+        <span>(17.02.2025)</span><br>
+        <a href="Reports/WATTSUPEVENT.pdf" target="_blank">📄 View Report</a>
+      </div>
+      <div class="report-card">
+        <h3>FACTOR FILLING EVENT</h3>
+        <span>(10.03.2025)</span><br>
+        <a href="Reports/FACTORFILLINGEVENT.pdf" target="_blank">📄 View Report</a>
+      </div>
+      <div class="report-card">
+        <h3>International STTP on Smart Energy Management</h3>
+        <span>(07–11.07.2025)</span><br>
+        <a href="Reports/STTP.pdf" target="_blank">📄 View Report</a>
+      </div>
     </div>
   </section>
-
-<!-- Event Reports Section -->
-<section id="events">
-  <h2>Official Reports of IAEMP Events (2024–2025)</h2>
-  <div class="event-report">
-    <iframe 
-    src="Reports/event_report_2024_2025.pdf#view=FitH"
-    width="100%" 
-    height="600px"
-    style="border: 2px solid #ccc; border-radius: 8px;">
-  </iframe>
-  
-  <p style="text-align:center; margin-top: 1rem;">
-    <a href="Reports/Event_Report_2024_2025.pdf" target="_blank" 
-       style="color: #014d1f; font-weight: bold; text-decoration: none;">
-      📥 Download Full Report PDF
-    </a>
-  </p>
-  
-  </div>
-</section>
-
 
   <!-- Footer -->
   <footer>
